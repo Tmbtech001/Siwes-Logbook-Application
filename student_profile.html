@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TMBTECH Student Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="profile-container">
+
+        <h1>TMBTECH</h1>
+        <h2>STUDENT PROFILE</h2>
+
+        <!-- STUDENT PROFILE PICTURE -->
+        <div class="profile-picture-section">
+
+            <img
+                id="profilePicture"
+                src="https://placehold.co/150x150?text=Student"
+                alt="Student Profile Picture"
+            >
+
+            <h3>Student Photograph</h3>
+
+            <input
+                type="file"
+                id="profilePictureInput"
+                accept="image/*"
+            >
+
+            <button type="button" id="uploadPictureButton">
+                Upload Picture
+            </button>
+
+            <p id="pictureStatus">
+                Please upload your profile picture.
+            </p>
+
+            <button type="button" id="requestPictureChange">
+                Request Picture Change
+            </button>
+
+        </div>
+
+        <hr>
+
+        <!-- STUDENT INFORMATION -->
+        <div id="studentInformation">
+
+            <p><strong>Full Name:</strong> <span id="fullname"></span></p>
+
+            <p><strong>Matric Number:</strong> <span id="matric"></span></p>
+
+            <p><strong>Institution:</strong> <span id="institution"></span></p>
+
+            <p><strong>Faculty:</strong> <span id="faculty"></span></p>
+
+            <p><strong>Department:</strong> <span id="department"></span></p>
+
+            <p><strong>Level:</strong> <span id="level"></span></p>
+
+            <p><strong>Email:</strong> <span id="email"></span></p>
+
+            <p><strong>SIWES Organization:</strong> <span id="organization"></span></p>
+
+            <p><strong>Industrial Supervisor:</strong> <span id="supervisor"></span></p>
+
+            <p><strong>Start Date:</strong> <span id="startDate"></span></p>
+
+            <p><strong>End Date:</strong> <span id="endDate"></span></p>
+
+        </div>
+
+        <!-- BACK TO DASHBOARD -->
+        <div class="profile-back-section">
+            <a href="dashboard.html" class="profile-back-button">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

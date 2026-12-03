@@ -1,0 +1,1766 @@
+/* ==========================================
+   TMBTECH SIWES MANAGEMENT SYSTEM
+   MODERN PROFESSIONAL DESIGN
+   Navy Blue + White
+========================================== */
+
+/* 1. DESIGN SETTINGS */
+
+:root {
+    --navy: #14213d;
+    --navy-light: #23395d;
+    --blue: #4776c7;
+    --light-blue: #edf3ff;
+    --background: #f4f7fb;
+    --white: #ffffff;
+    --text: #263247;
+    --muted: #718096;
+    --border: #e3e9f2;
+    --danger: #c0392b;
+    --success: #16834a;
+    --shadow: 0 5px 20px rgba(20, 33, 61, 0.07);
+}
+
+/* 2. GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+h1, h2, h3, h4 {
+    color: var(--navy);
+    line-height: 1.3;
+}
+
+a {
+    color: var(--blue);
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+input, select, textarea {
+    font-family: inherit;
+    max-width: 100%;
+}
+
+/* 3. COMMON PAGE CONTAINER */
+
+.page-container {
+    width: 100%;
+    max-width: 1150px;
+    margin: 25px auto;
+}
+
+/* 4. LOGIN PAGE */
+
+body:has(.login-container) {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 440px;
+    margin: auto;
+    padding: 35px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.login-logo {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.login-logo img {
+    width: 105px;
+    height: 105px;
+    object-fit: contain;
+}
+
+.login-container h1,
+.login-container h2 {
+    text-align: center;
+}
+
+.login-container h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.login-container h2 {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.login-container label {
+    display: block;
+    margin-top: 18px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fbfcfe;
+    font-size: 15px;
+}
+
+.login-container input:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(71, 118, 199, 0.12);
+}
+
+.login-container button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 9px;
+    background: var(--navy);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.login-container button:hover {
+    background: var(--blue);
+}
+
+.login-container p {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+/* 5. REGISTRATION PAGE */
+
+.registration-container {
+    width: 100%;
+    max-width: 550px;
+    margin: 25px auto;
+    padding: 32px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.registration-container h1,
+.registration-container h2 {
+    text-align: center;
+}
+
+.registration-container h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.registration-container h2 {
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+.registration-container label {
+    display: block;
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.registration-container input,
+.registration-container select {
+    width: 100%;
+    padding: 13px;
+    margin-top: 7px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fbfcfe;
+    font-size: 15px;
+}
+
+.registration-container input:focus,
+.registration-container select:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(71, 118, 199, 0.12);
+}
+
+.registration-container button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 9px;
+    background: var(--navy);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.registration-container button:hover {
+    background: var(--blue);
+}
+
+.registration-container p {
+    text-align: center;
+    margin-top: 18px;
+}
+
+/* 6. DASHBOARD HEADER */
+
+.dashboard-header {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 30px;
+    background: linear-gradient(135deg, #14213d, #294b7a);
+    color: white;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.dashboard-header h1 {
+    color: white;
+    font-size: 29px;
+}
+
+.dashboard-header p {
+    color: #e1eafa;
+    margin-top: 7px;
+}
+
+/* 7. NAVIGATION */
+
+.navbar {
+    max-width: 1150px;
+    margin: 18px auto;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    box-shadow: var(--shadow);
+}
+
+.navbar a {
+    padding: 9px 14px;
+    color: var(--navy);
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.navbar a:hover {
+    background: var(--light-blue);
+    color: var(--blue);
+}
+
+/* 8. MAIN DASHBOARD */
+
+.dashboard-page main {
+    width: 100%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.welcome-section {
+    margin: 28px 0;
+    text-align: center;
+}
+
+.welcome-section h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.welcome-section p {
+    color: var(--muted);
+}
+
+/* 9. STATISTICS CARDS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    padding: 25px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-card h3 {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.stat-card p {
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+/* 10. GENERAL CONTENT CARDS */
+
+.dashboard-card,
+.content-card {
+    padding: 25px;
+    margin-top: 22px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+/* 11. LOGBOOK */
+
+.logbook {
+    padding: 27px;
+    margin-top: 25px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.logbook h2 {
+    margin-bottom: 20px;
+}
+
+.logbook label {
+    display: block;
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.logbook input,
+.logbook textarea,
+.logbook select {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fbfcfe;
+    font-size: 15px;
+}
+
+.logbook textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.logbook input:focus,
+.logbook textarea:focus,
+.logbook select:focus {
+    outline: none;
+    border-color: var(--blue);
+}
+
+.logbook button {
+    padding: 13px 22px;
+    margin-top: 18px;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.logbook button:hover {
+    background: var(--blue);
+}
+
+.record-heading {
+    margin-top: 30px;
+}
+
+/* 12. ACTIVITY RECORDS */
+
+.activity-item {
+    padding: 18px;
+    margin-top: 15px;
+    background: #f8faff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: 10px;
+}
+
+.activity-item h3 {
+    margin-bottom: 8px;
+}
+
+.activity-item p {
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.activity-item button {
+    padding: 9px 15px;
+    margin-top: 8px;
+    background: var(--danger);
+    color: white;
+    border: none;
+    border-radius: 7px;
+}
+
+/* 13. PROFILE PAGE */
+
+.profile-container,
+.student-profile,
+.profile-card {
+    width: 100%;
+    max-width: 800px;
+    margin: 25px auto;
+    padding: 28px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.profile-container h2,
+.student-profile h2,
+.profile-card h2 {
+    margin-bottom: 20px;
+}
+
+.profile-container p,
+.student-profile p,
+.profile-card p {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+/* 14. REPORT PAGES */
+
+.report-container,
+.weekly-report,
+.final-report {
+    width: 100%;
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 26px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.report-container h2,
+.weekly-report h2,
+.final-report h2 {
+    margin-bottom: 18px;
+}
+
+.report-container p,
+.weekly-report p,
+.final-report p {
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* 15. TABLES */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: white;
+}
+
+th, td {
+    padding: 13px;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    background: var(--navy);
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f8faff;
+}
+
+/* 16. GENERAL BUTTONS */
+
+button:hover {
+    opacity: 0.92;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+}
+
+/* 17. MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .dashboard-header {
+        padding: 22px 12px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 23px;
+    }
+
+    .navbar {
+        gap: 7px;
+        padding: 12px 6px;
+    }
+
+    .navbar a {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    .welcome-section h2 {
+        font-size: 21px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .stat-card {
+        padding: 19px;
+    }
+
+    .stat-card p {
+        font-size: 23px;
+    }
+
+    .logbook {
+        padding: 18px;
+    }
+
+    .registration-container,
+    .login-container {
+        padding: 22px;
+    }
+
+    .profile-container,
+    .student-profile,
+    .profile-card,
+    .report-container,
+    .weekly-report,
+    .final-report {
+        padding: 18px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+/* 18. SMALL PHONES */
+
+@media (max-width: 400px) {
+
+    body {
+        padding: 8px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 20px;
+    }
+
+    .navbar {
+        gap: 4px;
+    }
+
+    .navbar a {
+        font-size: 12px;
+        padding: 7px;
+    }
+
+    .login-container,
+    .registration-container {
+        padding: 18px;
+    }
+
+    .activity-item {
+        padding: 13px;
+    }
+}
+
+/* TMBTECH DASHBOARD SIDEBAR */
+
+.menu-toggle {
+    background: #142b4a;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 24px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -270px;
+    width: 250px;
+    height: 100vh;
+    background: #142b4a;
+    padding: 25px 15px;
+    box-sizing: border-box;
+    transition: left 0.3s ease;
+    z-index: 1000;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.sidebar h2 {
+    color: white;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.sidebar nav a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 14px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+}
+
+.sidebar nav a:hover {
+    background: #2563eb;
+}
+
+.dashboard-header {
+    position: relative;
+    text-align: center;
+}
+
+.menu-toggle {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 1001;
+}
+
+/* =================================
+   TMBTECH MODERN DASHBOARD
+================================= */
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #f3f6fb;
+}
+
+/* SIDEBAR */
+
+.dashboard-layout .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    background: #142b4a;
+    padding: 25px 18px;
+    box-sizing: border-box;
+    z-index: 1000;
+    transition: left 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-brand {
+    text-align: center;
+    color: white;
+    margin-bottom: 35px;
+}
+
+.sidebar-brand img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.sidebar-brand h2 {
+    margin: 10px 0 5px;
+}
+
+.sidebar-brand p {
+    font-size: 10px;
+    color: #b9c8dd;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar-nav a {
+    color: #e6edf7;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    background: #2563eb;
+    color: white;
+}
+
+.sidebar-logout {
+    margin-top: auto;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #dc3545;
+    color: white;
+    cursor: pointer;
+}
+
+/* MAIN CONTENT */
+
+.dashboard-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    min-width: 0;
+}
+
+/* TOP BAR */
+
+.dashboard-layout .topbar {
+    height: 75px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.topbar-left h3 {
+    font-size: 17px;
+    color: #142b4a;
+}
+
+.menu-toggle {
+    background: #142b4a;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 7px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.logout-button {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* PAGE CONTENT */
+
+.dashboard-main {
+    padding: 30px;
+}
+
+/* WELCOME BANNER */
+
+.dashboard-banner {
+    background: linear-gradient(120deg, #142b4a, #2563eb);
+    color: white;
+    padding: 35px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.dashboard-banner h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.dashboard-banner h2 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.dashboard-banner p {
+    color: #dbeafe;
+}
+
+.banner-motto {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* DASHBOARD CARDS */
+
+.dashboard-layout .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.dashboard-layout .dashboard-card {
+    background: white;
+    padding: 22px;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border: 1px solid #e8edf5;
+    transition: 0.3s;
+}
+
+.dashboard-layout .dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.09);
+}
+
+.card-icon {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.dashboard-card h3 {
+    color: #142b4a;
+    margin-bottom: 10px;
+}
+
+.dashboard-card p {
+    color: #718096;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.dashboard-card a {
+    color: #2563eb;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* LOWER PANELS */
+
+.dashboard-bottom {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.dashboard-panel {
+    background: white;
+    padding: 22px;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.dashboard-panel h3 {
+    color: #142b4a;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.panel-body h2 {
+    font-size: 17px;
+    color: #334155;
+    margin-bottom: 10px;
+}
+
+.panel-body p {
+    color: #718096;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.panel-body a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.quick-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+    .dashboard-layout .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-bottom {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* PHONE */
+
+@media (max-width: 650px) {
+    .dashboard-layout .sidebar {
+        left: -270px;
+    }
+
+    .dashboard-layout .sidebar.active {
+        left: 0;
+    }
+
+    .dashboard-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .dashboard-main {
+        padding: 15px;
+    }
+
+    .dashboard-layout .topbar {
+        padding: 0 12px;
+    }
+
+    .topbar-left {
+        gap: 10px;
+    }
+
+    .topbar-left h3 {
+        font-size: 13px;
+    }
+
+    .logout-button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .dashboard-banner {
+        padding: 25px 18px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-layout .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* SIDEBAR OPEN AND CLOSE */
+
+.dashboard-layout .sidebar {
+    transition: left 0.3s ease;
+}
+
+.dashboard-layout .sidebar.closed {
+    left: -270px;
+}
+
+.dashboard-layout .dashboard-content {
+    transition: margin-left 0.3s ease, width 0.3s ease;
+}
+
+.dashboard-layout .dashboard-content.sidebar-closed {
+    margin-left: 0;
+    width: 100%;
+}
+
+/* PHONE SIDEBAR BEHAVIOUR */
+
+@media (max-width: 650px) {
+    .dashboard-layout .sidebar {
+        left: 0;
+    }
+
+    .dashboard-layout .sidebar.closed {
+        left: -270px;
+    }
+
+    .dashboard-layout .dashboard-content {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+/* =================================
+   TMBTECH MODERN STUDENT PROFILE
+================================= */
+
+.profile-container {
+    max-width: 850px;
+    width: 92%;
+    margin: 40px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+/* LOGO */
+
+.profile-container > img {
+    display: block;
+    width: 170px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 15px;
+}
+
+.profile-container h1 {
+    color: #111827;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.profile-container h2 {
+    color: #2563eb;
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+/* PROFILE PHOTO */
+
+.profile-picture-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 25px auto;
+}
+
+#profilePicture {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #2563eb;
+    margin: 12px auto;
+}
+
+#profilePictureInput {
+    max-width: 100%;
+    margin: 12px auto;
+}
+
+#pictureStatus {
+    color: #64748b;
+    font-size: 13px;
+    margin: 12px auto;
+}
+
+/* STUDENT DETAILS */
+
+#studentInformation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 30px auto;
+    text-align: left;
+}
+
+#studentInformation p {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+#studentInformation strong {
+    display: block;
+    color: #2563eb;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+#studentInformation span {
+    color: #1e293b;
+    font-size: 14px;
+}
+
+/* BUTTONS */
+
+#uploadPictureButton,
+#requestPictureChange,
+#logoutButton {
+    display: block;
+    margin: 15px auto;
+    padding: 11px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#logoutButton {
+    background: #dc2626;
+}
+
+#uploadPictureButton:hover,
+#requestPictureChange:hover {
+    background: #1d4ed8;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    .profile-container {
+        width: 94%;
+        padding: 20px 14px;
+    }
+
+    #studentInformation {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* SIDEBAR CLOSE BUTTON */
+
+.sidebar-close {
+    position: absolute;
+    top: 20px;
+    right: 18px;
+    width: 35px;
+    height: 35px;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-close:hover {
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+}
+
+/* COMPACT DASHBOARD STUDENT PROFILE */
+
+.student-welcome-card {
+    max-width: 100%;
+    margin: 10px 0 25px;
+    padding: 15px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    text-align: center;
+}
+
+.welcome-profile-picture {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+#dashboardProfilePicture {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #1e3a8a;
+}
+
+.student-welcome-card h2 {
+    color: #172554;
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.welcome-matric,
+.welcome-programme {
+    font-size: 13px;
+    margin-bottom: 5px;
+    color: #64748b;
+}
+
+.proceed-dashboard-button {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 9px 18px;
+    background: #1e3a8a;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+/* ==========================================
+   TMBTECH MODERN STUDENT WELCOME PAGE
+========================================== */
+
+.student-welcome-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #f3f6fb;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVIGATION */
+
+.student-welcome-header {
+    width: 100%;
+    background: #102a56;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.12);
+}
+
+.welcome-navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.welcome-brand h2 {
+    color: #ffffff !important;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.welcome-brand span {
+    color: #dbeafe;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.welcome-status {
+    color: #ffffff;
+    background: rgba(255,255,255,0.12);
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+/* MAIN AREA */
+
+.student-welcome-main {
+    flex: 1;
+    padding: 55px 20px;
+}
+
+.welcome-intro {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 35px;
+}
+
+.welcome-label {
+    display: inline-block;
+    color: #1e40af;
+    background: #dbeafe;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.welcome-intro h1 {
+    color: #102a56;
+    font-size: 30px;
+    margin: 17px 0 12px;
+}
+
+.welcome-intro p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* STUDENT PROFILE */
+
+.student-welcome-content {
+    width: 90%;
+    max-width: 500px;
+    margin: auto;
+    padding: 35px 25px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(15,23,42,0.07);
+}
+
+.welcome-profile-picture {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+/* ==========================================
+   TMBTECH MODERN STUDENT WELCOME PAGE
+========================================== */
+
+.student-welcome-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #f3f6fb;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVIGATION */
+
+.student-welcome-header {
+    width: 100%;
+    background: #102a56;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.12);
+}
+
+.welcome-navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.welcome-brand h2 {
+    color: #ffffff !important;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.welcome-brand span {
+    color: #dbeafe;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.welcome-status {
+    color: #ffffff;
+    background: rgba(255,255,255,0.12);
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+/* MAIN AREA */
+
+.student-welcome-main {
+    flex: 1;
+    padding: 55px 20px;
+}
+
+.welcome-intro {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 35px;
+}
+
+.welcome-label {
+    display: inline-block;
+    color: #1e40af;
+    background: #dbeafe;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.welcome-intro h1 {
+    color: #102a56;
+    font-size: 30px;
+    margin: 17px 0 12px;
+}
+
+.welcome-intro p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* STUDENT PROFILE */
+
+.student-welcome-content {
+    width: 90%;
+    max-width: 500px;
+    margin: auto;
+    padding: 35px 25px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(15,23,42,0.07);
+}
+
+.welcome-profile-picture {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+
+
+/* STUDENT DETAILS */
+
+.student-welcome-content h2 {
+    color: #102a56;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.student-welcome-content p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+/* PROCEED BUTTON */
+
+.student-welcome-content .proceed-dashboard-button {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 14px 28px;
+    background: #1e3a8a;
+    color: #ffffff;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.student-welcome-content .proceed-dashboard-button:hover {
+    background: #102a56;
+    transform: translateY(-2px);
+}
+
+/* FOOTER */
+
+.student-welcome-footer {
+    margin-top: auto;
+    padding: 22px 15px;
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    .student-welcome-header {
+        padding: 23px 15px;
+    }
+
+    .student-welcome-content {
+        margin: 35px auto;
+        padding: 32px 18px;
+    }
+
+    .student-welcome-content h2 {
+        font-size: 21px;
+    }
+}
+
+/* ==========================================
+   TMBTECH WELCOME PAGE FINAL DESIGN FIX
+========================================== */
+
+body:has(.student-welcome-page) {
+    padding: 0;
+}
+
+.student-welcome-page {
+    width: 100%;
+    min-height: 100vh;
+    background: #f3f6fb;
+}
+
+.welcome-brand h2 {
+    color: #ffffff !important;
+}
+
+/* SMALL CIRCULAR STUDENT PHOTO */
+
+.student-welcome-content .welcome-profile-picture {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.student-welcome-content #welcomeProfilePicture {
+    width: 85px;
+    height: 85px;
+    min-width: 85px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 3px solid #1e3a8a;
+}
+
+/* PROFILE CARD */
+
+.student-welcome-content {
+    max-width: 450px;
+    padding: 30px 22px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .welcome-navbar {
+        padding: 18px 15px;
+    }
+
+    .welcome-brand h2 {
+        font-size: 23px;
+    }
+
+    .student-welcome-content #welcomeProfilePicture {
+        width: 85px;
+        height: 85px;
+    }
+}
+
+.account-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 52px;
+    width: 190px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgb(0,0,0,0.15);
+    padding: 10px;
+    z-index: 1000;
+}
+
+.account-dropdown.show {
+    display: block;
+}
+
+.account-dropdown-header {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 5px;
+}
+
+.account-dropdown-header strong,
+.account-dropdown-header small {
+    display: block;
+}
+
+.account-dropdown-header strong {
+    color: #142b50;
+}
+
+.account-dropdown-header small {
+    color: #777;
+    margin-top: 4px;
+}
+
+.account-dropdown a,
+.account-dropdown button {
+    display: black;
+    width: 100%;
+    padding: 11px;
+    text-align: left;
+    text-decoration: none;
+    border: none;
+    background: none;
+    color: #142b50;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.account-dropdown a:hover,
+.account-dropdown button:hover {
+    background: #f0f3f8;
+}
+
+.account-dropdown button {
+    color: #00095e;
+}
+
+/* PROFILE ACCOUNT DESIGN */
+
+.account-menu {
+    position: relative;
+}
+
+.account-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    width: auto;
+    height: auto;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+.account-toggle:hover {
+    background: transparent;
+    color: inherit;
+}
+
+.account-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+}
+
+.account-info strong {
+    font-size: 14px;
+    color: #142b50;
+}
+
+.account-info span {
+    font-size: 12px;
+    color: #777;
+}
+
+.dropdown-arrow {
+    font-size: 16px;
+}
+
+.account-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #d9f3e5;
+    color: #168653;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.account-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 55px;
+    width: 210px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    padding: 8px;
+    z-index: 1000;
+}
+
+.account-dropdown.show {
+    display: block;
+}
+
+.account-dropdown a,
+.account-dropdown button {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    text-align: left;
+    text-decoration: none;
+    color: #333;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.account-dropdown a:hover,
+.account-dropdown button:hover {
+    background: #f0f5f2;
+}
+
+.account-dropdown button {
+    color: #d62828;
+}

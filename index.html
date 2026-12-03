@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TMBTECH - SIWES Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="dashboard-header">
+        <h1>TMBTECH SIWES</h1>
+        <p>Internship Management System</p>
+    </header>
+
+    <nav class="navbar">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="#attendance-record">Attendance</a>
+        
+        <a href="logbook.html">Daily Logbook</a>
+        <a href="weekly-reports.html">Weekly Reports</a>
+        <a href="final-report.html">Final Report</a>
+    </nav>
+
+    <main>
+
+        <section class="welcome-section">
+            <h2>Welcome to Your Dashboard</h2>
+            <p>Manage your SIWES attendance and daily activities.</p>
+        </section>
+
+        <!-- DASHBOARD STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <h3>Total Attendance</h3>
+                <p id="attendanceCounter">0 days</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Activities Recorded</h3>
+                <p id="activityCounter">0 Activities</p>
+            </div>
+
+        </section>
+
+        <!-- ATTENDANCE SECTION -->
+        <section class="attendance" id="attendance">
+
+            <h2>SIWES Attendance</h2>
+
+            <form id="attendanceForm">
+
+                <label for="attendanceDate">Select Date</label>
+                <input type="date" id="attendanceDate" required>
+
+                <button type="submit">Mark Present</button>
+
+            </form>
+
+            <div id="attendanceList">
+                No attendance recorded yet.
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

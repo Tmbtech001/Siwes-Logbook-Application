@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="registration-container">
+
+        <h1>TMBTECH</h1>
+        <h2>STUDENT REGISTRATION</h2>
+
+        <form id="registration">
+
+            <label>Full Name</label>
+            <input type="text" id="fullname"
+            placeholder="Enter your name" required>
+
+            <label>Matric Number</label>
+            <input type="text" id="matric"
+            placeholder="Enter your matric number" required>
+
+            <label>Institution</label>
+            <input type="text" id="institution"
+            value="Kebbi State University of Science and Technology, Aliero"
+            readonly>
+
+            <label>Faculty</label>
+            <input type="text" id="faculty"
+            placeholder="Enter your faculty" required>
+
+            <label>Department</label>
+            <input type="text" id="department"
+            placeholder="Enter your department" required>
+
+            <label>Level</label>
+            <select id="level" required>
+                <option value="">Select your level</option>
+                <option value="200L">200 Level</option>
+                <option value="300L">300 Level</option>
+                <option value="400L">400 Level</option>
+            </select>
+
+            <label>Email Address</label>
+            <input type="email" id="email"
+            placeholder="Enter your email" required>
+
+            <label>SIWES Organization</label>
+            <input type="text" id="organization"
+            placeholder="Enter organization name" required>
+            
+            <label>Industrial Supervisor</label>
+<input type="text" id="supervisor"
+placeholder="Enter supervisor's name" required>
+
+            <label>Internship Start Date</label>
+            <input type="date" id="startDate" required>
+
+            <label>Internship End Date</label>
+            <input type="date" id="endDate" required>
+
+            <label>Password</label>
+            <input type="password" id="password"
+            placeholder="Create password" required>
+
+            <button type="submit">Register Account</button>
+
+        </form>
+
+        <p>Already registered?
+            <a href="login.html">Login</a>
+        </p>
+
+    </div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

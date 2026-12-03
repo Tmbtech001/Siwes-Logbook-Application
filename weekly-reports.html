@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TMBTECH - Weekly Reports</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="dashboard-header">
+        <h1>TMBTECH SIWES</h1>
+        <p>Weekly Internship Reports</p>
+    </header>
+
+    <nav class="navbar">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html#attendance-record">Attendance</a>
+        <a href="logbook.html">Daily Logbook</a>
+        <a href="weekly-reports.html">Weekly Reports</a>
+        <a href="final-report.html">Final Report</a>
+    </nav>
+
+    <main>
+
+        <section class="welcome-section">
+            <h2>Weekly Reports</h2>
+            <p>View your weekly SIWES activities and saved reports.</p>
+        </section>
+
+        <section class="logbook">
+            <h2>Weekly Activity Records</h2>
+
+            <div id="weeklyReportList">
+                Loading weekly reports...
+            </div>
+        </section>
+
+        <section class="logbook">
+            <h2>Saved Weekly Reports</h2>
+
+            <p id="reportCounter">0 Reports</p>
+
+            <button id="downloadWeeklyPDF">
+                Download Weekly Reports PDF
+            </button>
+
+            <div id="savedWeeklyReports">
+                No reports saved yet.
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://unpkg.com/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

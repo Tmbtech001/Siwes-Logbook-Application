@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Daily Logbook | TMBTECH</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="dashboard-header">
+        <h1>TMBTECH SIWES</h1>
+        <p>Internship Management System</p>
+    </header>
+
+    <nav class="navbar">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html#attendance">Attendance</a>
+        <a href="logbook.html">Daily Logbook</a>
+        <a href="weekly-reports.html">Weekly Reports</a>
+        <a href="final-report.html">Final Report</a>
+    </nav>
+
+    <main>
+
+        <section class="welcome-section">
+            <h2>Daily SIWES Logbook</h2>
+            <p>
+    Record and manage your daily industrial training activities.
+</p>
+
+<a href="dashboard.html" class="back-link">
+    ← Back to Dashboard
+</a>
+        </section>
+
+        <!-- LOGBOOK FORM -->
+
+        <section class="logbook">
+
+            <h2>Record Daily Activity</h2>
+
+            <form id="logbookForm">
+
+                <label for="date">Activity Date</label>
+                <input type="date" id="date" required>
+
+                <label for="activity">Activity Title</label>
+                <input
+                    type="text"
+                    id="activity"
+                    placeholder="Enter activity title"
+                    required
+                >
+
+                <label for="description">Activity Description</label>
+                <textarea
+                    id="description"
+                    rows="6"
+                    placeholder="Describe what you learned or did"
+                    required
+                ></textarea>
+
+                <button type="submit">Save Activity</button>
+
+            </form>
+
+        </section>
+
+        <!-- RECORDED ACTIVITIES -->
+
+        <section class="recorded-activities">
+
+            <h2>My Recorded Activities</h2>
+
+            <p>
+                Total Activities:
+                <span id="activityCounter">0 Activities</span>
+            </p>
+
+            <div id="activitylist">
+                No activities recorded yet.
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

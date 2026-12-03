@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TMBTECH - Final SIWES Report</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- PAGE HEADER -->
+    <header class="dashboard-header">
+        <h1>TMBTECH SIWES</h1>
+        <p>Final Internship Report</p>
+    </header>
+
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html#attendance-record">Attendance</a>
+        <a href="logbook.html">Daily Logbook</a>
+        <a href="weekly-reports.html">Weekly Reports</a>
+        <a href="final-report.html">Final Report</a>
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <section class="welcome-section">
+            <h2>Final SIWES Report</h2>
+
+            <p>
+                Generate your final industrial training report
+                using your registered student information.
+            </p>
+        </section>
+
+
+        <!-- REPORT ACTIONS -->
+        <section class="logbook">
+
+            <button type="button" id="generateFinalReport">
+                Generate Final Report
+            </button>
+
+            <button type="button" id="downloadFinalPDF">
+                Download Final Report PDF
+            </button>
+
+        </section>
+
+
+        <!-- FINAL REPORT PREVIEW -->
+        <section id="finalReportContent" class="final-report">
+
+            <!-- REPORT HEADER -->
+            <div class="final-report-header">
+
+                <img src="image/Logo.png" alt="TMBTECH Logo" 
+                class="final-report-logo">
+
+
+                <h1>TMBTECH</h1>
+
+                <h2>SIWES MANAGEMENT SYSTEM</h2>
+
+                <h3>STUDENT FINAL INDUSTRIAL TRAINING REPORT</h3>
+
+            </div>
+
+
+            <!-- STUDENT INFORMATION -->
+            <div class="final-report-student">
+
+                <div class="final-report-photo">
+
+                    <img
+                        id="finalStudentPicture"
+                        src="https://placehold.co/150x180?text=Student"
+                        alt="Student Photograph"
+                    >
+
+                </div>
+
+
+                <div class="final-report-details">
+
+                    <h3>STUDENT INFORMATION</h3>
+
+                    <p>
+                        <strong>Full Name:</strong>
+                        <span id="finalStudentName">Loading...</span>
+                    </p>
+
+                    <p>
+                        <strong>Matric Number:</strong>
+                        <span id="finalStudentMatric">Loading...</span>
+                    </p>
+
+                    <p>
+                        <strong>Department:</strong>
+                        <span id="finalStudentDepartment">Loading...</span>
+                    </p>
+
+                    <p>
+                        <strong>Institution:</strong>
+                        <span id="finalStudentProgramme">Loading...</span>
+                    </p>
+
+                    <p>
+                        <strong>Academic Level:</strong>
+                        <span id="finalStudentLevel">Loading...</span>
+                    </p>
+
+                    <p>
+                        <strong>SIWES Organization:</strong>
+                        <span id="finalOrganization">Not provided</span>
+                    </p>
+
+                    <p>
+                        <strong>Training Period:</strong>
+                        <span id="finalTrainingPeriod">Not provided</span>
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- REPORT BODY -->
+            <div class="final-report-body">
+
+                <h3>FINAL TRAINING REPORT</h3>
+
+                <div id="finalReportSummary">
+                    Your completed weekly reports and training
+                    activities will appear here.
+                </div>
+
+            </div>
+
+            <div class="signature-grid">
+
+    <!-- LEFT: INDUSTRIAL SUPERVISOR -->
+    <div class="signature-box">
+
+        <div class="signature-space"></div>
+
+        <p><strong>Industrial Supervisor</strong></p>
+        <p>Name: ________________________</p>
+        <p>Signature: _____________________</p>
+        <p>Date: _________________________</p>
+
+    </div>
+
+    <!-- RIGHT: SIWES ORGANIZATION -->
+    <div class="signature-box">
+
+        <div class="signature-space"></div>
+
+        <p><strong>SIWES Organization Representative</strong></p>
+        <p>Name: ________________________</p>
+        <p>Signature: _____________________</p>
+        <p>Date: _________________________</p>
+
+    </div>
+
+</div>
+            
+
+            <!-- REPORT FOOTER -->
+            <div class="final-report-footer">
+
+                <p>
+                    Generated through TMBTECH SIWES Management System
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PDF LIBRARY -->
+     <script src="jspdf.umd.min.js"></script>
+
+    <!-- PROJECT JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
