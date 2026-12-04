@@ -17,18 +17,38 @@ const DELETE_LIMIT = 24 * 60 * 60 * 1000;
 // 2. LOAD SAVED DATA
 // =============================================
 
-let attendanceRecords = JSON.parse(
+const currentStudent = getLoggedInStudent();
+
+const savedAttendance = JSON.parse(
     localStorage.getItem("siwesAttendance") || "[]"
 );
 
-let activities = JSON.parse(
+let attendanceRecords = [];
+
+if (currentStudent && !Array.isArray(savedAttendance)) {
+    attendanceRecords =
+        savedAttendance[currentStudent.matric] || [];
+}
+
+const savedActivities = JSON.parse(
     localStorage.getItem("siwesActivities") || "[]"
 );
 
-let weeklyReports = JSON.parse(
+let activities = [];
+
+if (currentStudent && !Array.isArray(savedActivities)) {
+    activities = savedActivities[currentStudent.matric] || [];
+}
+
+const savedWeeklyReportsData = JSON.parse(
     localStorage.getItem("siwesWeeklyReports") || "[]"
 );
 
+let weeklyReports = [];
+
+if (currentStudent && !Array.isArray(savedWeeklyReportsData)) {
+    weeklyReports = savedWeeklyReportsData[currentStudent.matric] || [];
+}
 
 // =============================================
 // 3. HTML ELEMENTS
@@ -153,15 +173,27 @@ function displayAttendance() {
 
 
 function saveAttendance() {
+    const student = getLoggedInStudent();
+
+    if (!student) return;
+
+    let allAttendance = JSON.parse(
+        localStorage.getItem("siwesAttendance") || "[]"
+    );
+
+    if (Array.isArray(allAttendance)) {
+        allAttendance = { _legacy: allAttendance };
+    }
+
+    allAttendance[student.matric] = attendanceRecords;
+
     localStorage.setItem(
         "siwesAttendance",
-        JSON.stringify(attendanceRecords)
+        JSON.stringify(allAttendance)
     );
 
     displayAttendance();
 }
-
-
 if (attendanceForm) {
     attendanceForm.addEventListener("submit", function(event) {
         event.preventDefault();
@@ -263,9 +295,26 @@ function displayActivities() {
 
 
 function saveActivities() {
+    const student = getLoggedInStudent();
+
+    if (!student) return;
+
+    let allActivities = JSON.parse(
+        localStorage.getItem("siwesActivities") || "[]"
+    );
+
+    // Preserve old shared activities
+    if (Array.isArray(allActivities)) {
+        allActivities = {
+            _legacy: allActivities
+        };
+    }
+
+    allActivities[student.matric] = activities;
+
     localStorage.setItem(
         "siwesActivities",
-        JSON.stringify(activities)
+        JSON.stringify(allActivities)
     );
 
     displayActivities();
@@ -362,47 +411,6 @@ function getAllWeekStarts() {
     return weeks;
 }
 
-
-function autoSaveCompletedWeeklyReports() {
-    const groups = getWeeklyGroups();
-
-    const currentWeek = getWeekStart(
-        formatDate(new Date())
-    );
-
-    if (!currentWeek) return;
-
-    const completedWeeks = Object.keys(groups).filter(function(week) {
-        return week < currentWeek;
-    });
-
-    completedWeeks.forEach(function(weekStart) {
-        const existingReport = weeklyReports.find(function(report) {
-            return report.weekStart === weekStart;
-        });
-
-        const report = {
-            weekStart: weekStart,
-            weekNumber: getWeekNumber(weekStart),
-            activities: groups[weekStart]
-        };
-
-        if (existingReport) {
-            weeklyReports = weeklyReports.map(function(savedReport) {
-                return savedReport.weekStart === weekStart
-                    ? report
-                    : savedReport;
-            });
-        } else {
-            weeklyReports.push(report);
-        }
-    });
-
-    localStorage.setItem(
-        "siwesWeeklyReports",
-        JSON.stringify(weeklyReports)
-    );
-}
 
 
 
@@ -650,16 +658,14 @@ if (generateFinalReport) {
 
 
 function refreshReports() {
-    autoSaveCompletedWeeklyReports();
+
+    if (typeof autoSaveCompletedWeeklyReports === "function") {
+        autoSaveCompletedWeeklyReports();
+    }
+
     displayWeeklyReports();
     displaySavedReports();
 }
-
-
-
-displayAttendance();
-displayActivities();
-refreshReports();
 
 
 function createSIWESPDF(title) {
@@ -782,6 +788,236 @@ if (downloadWeeklyPDF) {
     });
 }
 
+// =====================================
+// TMBTECH WEEKLY REPORT - EXCEL EXPORT
+// =====================================
+
+const downloadWeeklyExcel =
+    document.getElementById("downloadWeeklyExcel");
+
+if (downloadWeeklyExcel) {
+
+    downloadWeeklyExcel.addEventListener("click", async function() {
+
+        alert("Excel button is connected!");
+
+        const student = getLoggedInStudent();
+
+        if (!student) {
+            alert("Please login first.");
+            return;
+        }
+
+       alert(
+    "ExcelJS: " + typeof window.ExcelJS +
+    "\nQRCode: " + typeof window.QRCode
+);
+
+        try {
+
+            const workbook = new ExcelJS.Workbook();
+
+            workbook.creator = "STUDENT";
+            workbook.subject = "Weekly SIWES Report";
+
+            const worksheet = workbook.addWorksheet("Weekly Reports");
+
+            // STUDENT INFORMATION
+            worksheet.mergeCells("A1:D1");
+            worksheet.getCell("A1").value = "STUDENT - WEEKLY SIWES REPORT";
+            worksheet.getCell("A1").font = {
+                bold: true,
+                size: 16,
+                color: { argb: "FFFFFFFF" }
+            };
+            worksheet.getCell("A1").fill = {
+                type: "pattern",
+                pattern: "solid",
+                fgColor: { argb: "FF14213D" }
+            };
+
+            worksheet.addRow([]);
+            worksheet.addRow(["Full Name", student.fullname || ""]);
+            worksheet.addRow(["Matric Number", student.matric || ""]);
+            worksheet.addRow(["Institution", student.institution || ""]);
+            worksheet.addRow(["Faculty", student.faculty || ""]);
+            worksheet.addRow(["Department", student.department || ""]);
+            worksheet.addRow(["Level", student.level || ""]);
+            worksheet.addRow(["Organization", student.organization || ""]);
+            worksheet.addRow(["SIWES Start Date", siwesStartDate]);
+
+            // QR CODE INFORMATION
+            const qrInformation = {
+                name: student.fullname || "",
+                matric: student.matric || "",
+                institution: student.institution || "",
+                faculty: student.faculty || "",
+                department: student.department || "",
+                level: student.level || "",
+                organization: student.organization || ""
+            };
+
+           const qrContainer = document.createElement("div");
+
+new QRCode(qrContainer, {
+    text: JSON.stringify(qrInformation),
+    width: 200,
+    height: 200,
+    correctLevel: QRCode.CorrectLevel.H
+});
+
+const qrCanvas = qrContainer.querySelector("canvas");
+
+if (!qrCanvas) {
+    throw new Error("QR code could not be generated.");
+}
+
+const qrData = qrCanvas.toDataURL("image/png");
+
+            const qrImage = workbook.addImage({
+                base64: qrData,
+                extension: "png"
+            });
+
+            worksheet.addImage(qrImage, {
+                tl: { col: 5, row: 1 },
+                br: { col: 7, row: 7 }
+            });
+
+            // WEEKLY ACTIVITIES
+            worksheet.addRow([]);
+            worksheet.addRow([
+                "WEEK",
+                "REPORTING PERIOD",
+                "DATE",
+                "ACTIVITY",
+                "DESCRIPTION"
+            ]);
+
+            const headerRow = worksheet.lastRow;
+
+            headerRow.eachCell(function(cell) {
+                cell.font = {
+                    bold: true,
+                    color: { argb: "FFFFFFFF" }
+                };
+
+                cell.fill = {
+                    type: "pattern",
+                    pattern: "solid",
+                    fgColor: { argb: "FF14213D" }
+                };
+            });
+
+            const groups = getWeeklyGroups();
+            const weekKeys = getAllWeekStarts();
+
+            if (weekKeys.length === 0) {
+
+                worksheet.addRow([
+                    "",
+                    "",
+                    "",
+                    "No weekly activities recorded yet.",
+                    ""
+                ]);
+
+            } else {
+
+                weekKeys.forEach(function(weekKey) {
+
+                    const weekActivities = groups[weekKey] || [];
+
+                    if (weekActivities.length === 0) {
+
+                        worksheet.addRow([
+                            "WEEK " + getWeekNumber(weekKey),
+                            weekKey + " to " + addDays(weekKey, 6),
+                            "",
+                            "No activities recorded this week.",
+                            ""
+                        ]);
+
+                    } else {
+
+                        weekActivities.forEach(function(activity) {
+
+                            worksheet.addRow([
+                                "WEEK " + getWeekNumber(weekKey),
+                                weekKey + " to " + addDays(weekKey, 6),
+                                activity.date || "",
+                                activity.activity || "",
+                                activity.description || ""
+                            ]);
+
+                        });
+                    }
+                });
+            }
+
+            // COLUMN WIDTHS
+            worksheet.columns = [
+                { width: 18 },
+                { width: 25 },
+                { width: 16 },
+                { width: 30 },
+                { width: 55 }
+            ];
+
+            // GENERAL FORMATTING
+            worksheet.eachRow(function(row) {
+                row.eachCell(function(cell) {
+                    cell.alignment = {
+                        vertical: "middle",
+                        wrapText: true
+                    };
+
+                    cell.border = {
+                        bottom: {
+                            style: "thin",
+                            color: { argb: "FFDDDDDD" }
+                        }
+                    };
+                });
+            });
+
+            worksheet.views = [
+                { state: "frozen", ySplit: 12 }
+            ];
+
+            // DOWNLOAD EXCEL FILE
+            const buffer = await workbook.xlsx.writeBuffer();
+
+            const blob = new Blob(
+                [buffer],
+                {
+                    type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                }
+            );
+
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "TMBTECH-Weekly-Reports.xlsx";
+
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            URL.revokeObjectURL(url);
+
+            alert("Weekly Excel report generated successfully!");
+
+        } catch (error) {
+
+            console.error("Excel generation error:", error);
+            alert("Unable to generate Excel report. Please check the console.");
+
+        }
+
+    });
+}
 // =============================================
 // FINAL SIWES REPORT PDF GENERATION
 // =============================================
@@ -903,8 +1139,8 @@ if (downloadFinalPDF) {
                         "PNG",
                         left,
                         y - 4,
-                        22,
-                        22
+                    15,
+                        15
                     );
                 } catch (error) {
                     console.log("Logo could not be added:", error);
@@ -1719,4 +1955,4 @@ if (accountToggle && accountDropdown) {
     });
 
 }
-
+displayActivities();

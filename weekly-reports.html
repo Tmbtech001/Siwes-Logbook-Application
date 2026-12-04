@@ -5,14 +5,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TMBTECH - Weekly Reports</title>
+    <title>STUDENT - Weekly Reports</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="dashboard-page">
 
     <header class="dashboard-header">
-        <h1>TMBTECH SIWES</h1>
+        <h1>STUDENT SIWES</h1>
         <p>Weekly Internship Reports</p>
     </header>
 
@@ -48,6 +48,10 @@
                 Download Weekly Reports PDF
             </button>
 
+            <button type="button" id="downloadWeeklyExcel">
+    Download Weekly Report Excel
+</button>
+
             <div id="savedWeeklyReports">
                 No reports saved yet.
             </div>
@@ -56,6 +60,10 @@
     </main>
 
     <script src="https://unpkg.com/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 <script src="script.js"></script>
 
 </body>

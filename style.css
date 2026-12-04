@@ -1768,3 +1768,7 @@ body:has(.student-welcome-page) {
 .account-dropdown button {
     color: #d62828;
 }
+
+#finalReportContent {
+    display: none !important;
+}
