@@ -1,21 +1,6 @@
 
-// =============================================
-// TMBTECH SIWES MANAGEMENT SYSTEM
-// Complete JavaScript
-// =============================================
-
-
-// =============================================
-// 1. GENERAL SETTINGS
-// =============================================
-
 const siwesStartDate = "2026-11-16";
 const DELETE_LIMIT = 24 * 60 * 60 * 1000;
-
-
-// =============================================
-// 2. LOAD SAVED DATA
-// =============================================
 
 const currentStudent = getLoggedInStudent();
 
@@ -50,10 +35,8 @@ if (currentStudent && !Array.isArray(savedWeeklyReportsData)) {
     weeklyReports = savedWeeklyReportsData[currentStudent.matric] || [];
 }
 
-// =============================================
-// 3. HTML ELEMENTS
-// =============================================
 
+// 3. HTML ELEMENTS
 const attendanceForm = document.getElementById("attendanceForm");
 const attendanceList = document.getElementById("attendanceList");
 const attendanceCounter = document.getElementById("attendanceCounter");
@@ -70,10 +53,7 @@ const generateFinalReport = document.getElementById("generateFinalReport");
 const finalReportContent = document.getElementById("finalReportContent");
 
 
-// =============================================
 // 4. DATE FUNCTIONS
-// =============================================
-
 function formatDate(date) {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -363,7 +343,7 @@ if (logbookForm) {
 
 
 // 7. GROUP ACTIVITIES BY WEEK
-// =============================================
+
 function getWeeklyGroups() {
     const groups = {};
 
@@ -381,8 +361,6 @@ function getWeeklyGroups() {
 
     return groups;
 }
-
-
 
 function getAllWeekStarts() {
     const today = formatDate(new Date());
@@ -410,9 +388,6 @@ function getAllWeekStarts() {
 
     return weeks;
 }
-
-
-
 
 function displayWeeklyReports() {
     if (!weeklyReportList) return;
@@ -520,11 +495,7 @@ function displaySavedReports() {
     });
 }
 
-
-// =============================================
 // FINAL REPORT PREVIEW
-// =============================================
-
 function getLoggedInStudent() {
 
     const matric = localStorage.getItem("loggedInStudent");
@@ -768,7 +739,7 @@ if (downloadWeeklyPDF) {
                             "Date: " + activity.date,
                             y
                         );
-
+                        
                         y = addPDFText(
                             pdf,
                             "Description: " + activity.description,
@@ -788,10 +759,7 @@ if (downloadWeeklyPDF) {
     });
 }
 
-// =====================================
 // TMBTECH WEEKLY REPORT - EXCEL EXPORT
-// =====================================
-
 const downloadWeeklyExcel =
     document.getElementById("downloadWeeklyExcel");
 
@@ -1018,10 +986,7 @@ const qrData = qrCanvas.toDataURL("image/png");
 
     });
 }
-// =============================================
 // FINAL SIWES REPORT PDF GENERATION
-// =============================================
-
 const downloadFinalPDF =
     document.getElementById("downloadFinalPDF");
 
@@ -1054,11 +1019,8 @@ if (downloadFinalPDF) {
 
         let y = 18;
 
-        // -------------------------------------
-        // TEXT AND PAGE CONTROL
-        // -------------------------------------
-
-        function checkPage(height = 10) {
+         // TEXT AND PAGE CONTROL
+         function checkPage(height = 10) {
 
             if (y + height > pageHeight - 18) {
                 pdf.addPage();
@@ -1122,11 +1084,8 @@ if (downloadFinalPDF) {
             y += 8;
         }
 
-        // -------------------------------------
-        // LOAD LOGO BEFORE CREATING PDF
-        // -------------------------------------
-
-        function generatePDF(logoData) {
+         // LOAD LOGO BEFORE CREATING PDF
+         function generatePDF(logoData) {
 
             // HEADER
 
@@ -1179,10 +1138,7 @@ if (downloadFinalPDF) {
 
             writeLine();
 
-            // ---------------------------------
             // STUDENT PHOTOGRAPH
-            // ---------------------------------
-
             const photoX = right - 32;
             const photoY = y;
             const photoWidth = 30;
@@ -1216,10 +1172,7 @@ if (downloadFinalPDF) {
 
             y += 3;
 
-            // ---------------------------------
             // STUDENT INFORMATION
-            // ---------------------------------
-
             writeHeading("STUDENT INFORMATION");
 
             const studentDetails = [
@@ -1245,20 +1198,14 @@ if (downloadFinalPDF) {
 
             });
 
-            // ---------------------------------
             // ATTENDANCE SUMMARY
-            // ---------------------------------
-
             writeHeading("ATTENDANCE SUMMARY");
 
             writeText(
                 "Total Attendance: " + attendanceRecords.length + " days"
             );
 
-            // ---------------------------------
             // TRAINING ACTIVITIES
-            // ---------------------------------
-
             writeHeading("SUMMARY OF TRAINING ACTIVITIES");
 
             const groups = getWeeklyGroups();
@@ -1310,11 +1257,8 @@ if (downloadFinalPDF) {
                 });
 
             }
-
-            // ---------------------------------
+     
             // APPROVAL AND SIGNATURES
-            // ---------------------------------
-
             y += 8;
 
             checkPage(65);
@@ -1331,9 +1275,7 @@ if (downloadFinalPDF) {
 
             pdf.setDrawColor(80, 80, 80);
 
-            // Industrial Supervisor - LEFT
-
-            pdf.line(
+                pdf.line(
                 leftColumn,
                 signatureTop,
                 leftColumn + columnWidth,
@@ -1355,11 +1297,8 @@ if (downloadFinalPDF) {
             pdf.setFontSize(8);
             pdf.setTextColor(0, 0, 0);
 
-            pdf.text("Name: __________________", leftColumn, signatureTop + 16);
             pdf.text("Signature: _______________", leftColumn, signatureTop + 24);
             pdf.text("Date: ___________________", leftColumn, signatureTop + 32);
-
-            // SIWES Organization Representative - RIGHT
 
             pdf.line(
                 rightColumn,
@@ -1381,16 +1320,13 @@ if (downloadFinalPDF) {
             pdf.setFont("helvetica", "normal");
             pdf.setFontSize(8);
 
-            pdf.text("Name: __________________", rightColumn, signatureTop + 16);
             pdf.text("Signature: _______________", rightColumn, signatureTop + 24);
             pdf.text("Date: ___________________", rightColumn, signatureTop + 32);
 
             y = signatureTop + 42;
 
-            // ---------------------------------
-            // REPORT FOOTER
-            // ---------------------------------
 
+            // REPORT FOOTER
             checkPage(12);
 
             writeLine();
@@ -1406,10 +1342,8 @@ if (downloadFinalPDF) {
                 { align: "center" }
             );
 
-            // ---------------------------------
-            // DOWNLOAD PDF
-            // ---------------------------------
 
+            // DOWNLOAD PDF
             const matric = String(
                 student.matric || "Student"
             ).replace(/[^a-zA-Z0-9_-]/g, "_");
@@ -1419,11 +1353,7 @@ if (downloadFinalPDF) {
             );
 
         }
-
-        // -------------------------------------
         // LOAD LOGO IMAGE
-        // -------------------------------------
-
         const logo = new Image();
 
         logo.onload = function () {
@@ -1506,9 +1436,7 @@ if (registrationForm) {
 
 }
 
-// =============================================
 // 19. STUDENT LOGIN
-// =============================================
 const loginForm = document.getElementById("loginForm");
 
 if (loginForm) {
@@ -1544,10 +1472,7 @@ if (loginForm) {
 
 }
 
-// =============================================
 // STUDENT PROFILE AND PROFILE PICTURE
-// =============================================
-
 const studentInformation =
     document.getElementById("studentInformation");
 
@@ -1737,10 +1662,7 @@ if (studentInformation) {
     }
 }
 
-// =============================================
 // 21. LOGOUT
-// =============================================
-
 const logoutButton = document.getElementById("logoutButton");
 
 if (logoutButton) {
@@ -1758,11 +1680,7 @@ if (logoutButton) {
 
 }
 
-
-// =============================================
 // 22. STUDENT DASHBOARD
-// =============================================
-
 const dashboardStudentName =
     document.getElementById("StudentName");
 
@@ -1852,12 +1770,7 @@ if (accountInitials) {
     }
 }
 
-
-
-// =============================================
 // 23. DASHBOARD SIDEBAR OPEN AND CLOSE
-// =============================================
-
 const menuToggle = document.getElementById("menuToggle");
 const closeSidebar = document.getElementById("closeSidebar");
 const sidebar = document.getElementById("sidebar");
@@ -1885,10 +1798,7 @@ if (closeSidebar && sidebar) {
     });
 }
 
-// =============================================
 // STUDENT WELCOME PAGE INFORMATION
-// =============================================
-
 const welcomeStudentName =
     document.getElementById("welcomeStudentName");
 
