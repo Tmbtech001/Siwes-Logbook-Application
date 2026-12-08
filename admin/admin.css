@@ -1,0 +1,91 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: whitesmoke;
+    margin: 0%;
+    padding: 0%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.admin-login-container {
+    width: 100%;
+    max-width:400px;
+    margin: auto;
+    padding: 25px;
+    box-sizing: border-box;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px rgb(0, 0, 0, 0.1);
+       
+}
+
+.admin-login-logo {
+text-align: center;
+margin-bottom: 15px;
+}
+
+.admin-login-container img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.admin-login-container h3 {
+    text-align: center;
+    color: navy;
+    margin-bottom: 20px;
+}
+
+.admin-login-container label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.admin-login-container input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.admin-login-container input:focus {
+    border-color: navy;
+}
+
+.admin-login-container button {
+width: 100%;
+padding: 12px;
+background-color: navy;
+color: white;
+border: none;
+border-radius: 6px;
+font-size: 15px;
+cursor: pointer;
+}
+
+.admin-login-container button:hover {
+    background-color: #172d70;
+
+}
+
+.admin-login-container a {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: navy;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.admin-login-container a:hover {
+    text-decoration: underline;
+}
