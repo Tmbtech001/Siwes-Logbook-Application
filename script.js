@@ -1770,13 +1770,20 @@ if (accountInitials) {
     }
 }
 
-// 23. DASHBOARD SIDEBAR OPEN AND CLOSE
+// DASHBOARD SIDEBAR OPEN AND CLOSE
 const menuToggle = document.getElementById("menuToggle");
 const closeSidebar = document.getElementById("closeSidebar");
 const sidebar = document.getElementById("sidebar");
 const dashboardContent = document.querySelector(".dashboard-content");
 
-// OPEN SIDEBAR
+if (window.innerWidth <= 650 && sidebar) {
+    sidebar.classList.add("closed");
+
+    if (dashboardContent) {
+        dashboardContent.classList.add("sidebar-closed");
+    }
+}
+
 if (menuToggle && sidebar) {
     menuToggle.addEventListener("click", function() {
         sidebar.classList.remove("closed");
@@ -1787,7 +1794,6 @@ if (menuToggle && sidebar) {
     });
 }
 
-// CLOSE SIDEBAR
 if (closeSidebar && sidebar) {
     closeSidebar.addEventListener("click", function() {
         sidebar.classList.add("closed");

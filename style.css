@@ -32,7 +32,7 @@ body {
     padding: 20px;
 }
 
-h1, h2, h3, h4 {
+h1, h2, h3, {
     color: var(--navy);
     line-height: 1.3;
 }
@@ -76,7 +76,7 @@ body:has(.login-container) {
     box-sizing: border-box;
     background: white;
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgb(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .login-logo {
@@ -90,32 +90,34 @@ body:has(.login-container) {
     object-fit: contain;
 }
 
-.login-container h4 {
+.login-container h3 {
     text-align: center;
-    font-size: 28px;
+    color: navy;
+    font-size: 20px;
     margin-bottom: 20px;
 }
 
 .login-container label {
     display: block;
     margin-top: 18px;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: bold;
+    color: black;
 }
 
 .login-container input {
     width: 100%;
     padding: 14px;
     margin-top: 8px;
-    border: 1px solid var(--border);
+    border: 1px solid #ccc;
     border-radius: 9px;
     background: #fbfcfe;
-    font-size: 15px;
+    font-size: 14px;
 }
 
 .login-container input:focus {
     outline: none;
-    border-color: var(--blue);
+    border-color: navy;
     box-shadow: 0 0 0 3px rgba(71, 118, 199, 0.12);
 }
 
@@ -125,20 +127,20 @@ body:has(.login-container) {
     margin-top: 25px;
     border: none;
     border-radius: 9px;
-    background: var(--navy);
+    background-color: navy;
     color: white;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: bold;
 }
 
 .login-container button:hover {
-    background: var(--blue);
+    background-color: #172d70;
 }
 
 .login-container p {
     text-align: center;
     margin-top: 18px;
-    font-size: 14px;
+    font-size: 13px;
 }
 
 .registration-container {
@@ -701,7 +703,7 @@ a:focus-visible {
     padding: 13px;
     border: none;
     border-radius: 8px;
-    background: #dc3545;
+    background: transparent;
     color: white;
     cursor: pointer;
 }
@@ -714,12 +716,12 @@ a:focus-visible {
 
 .dashboard-layout .topbar {
     height: 75px;
-    background: white;
+    background: transparent;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 30px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    box-shadow: none;
 }
 
 .topbar-left {
@@ -738,8 +740,8 @@ a:focus-visible {
    top: 20px;
    left: 20px;
    z-index: 1001;
-   background: #142b4a;
-   color: white;
+   background: transparent;
+   color: #142b4a;
    border: none;
    padding: 10px 14px;
    font-size: 20px;
@@ -777,15 +779,18 @@ a:focus-visible {
 .dashboard-banner h1 {
     font-size: 30px;
     margin-bottom: 8px;
+    font-style: italic;
 }
 
 .dashboard-banner h2 {
     font-size: 19px;
     margin-bottom: 10px;
+    font-style: italic;
 }
 
 .dashboard-banner p {
     color: #dbeafe;
+    font-style: italic;
 }
 
 .banner-motto {
@@ -897,6 +902,7 @@ a:focus-visible {
 
 @media (max-width: 650px) {
     .dashboard-layout .sidebar {
+        width: 200px;
         left: -270px;
     }
 
@@ -960,16 +966,12 @@ a:focus-visible {
 
 @media (max-width: 650px) {
     .dashboard-layout .sidebar {
-        left: 0;
-    }
-
-    .dashboard-layout .sidebar.closed {
+        width: 200px;
         left: -270px;
     }
 
-    .dashboard-layout .dashboard-content {
-        margin-left: 0;
-        width: 100%;
+    .dashboard-layout .sidebar:not(.closed) {
+        left: 0;
     }
 }
 
@@ -981,7 +983,7 @@ a:focus-visible {
     padding: 30px;
     background: #ffffff;
     border-radius: 18px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 8px 30px rgba(44, 41, 41, 0.08);
     text-align: center;
 }
 
@@ -1473,7 +1475,7 @@ body:has(.student-welcome-page) {
     width: 190px;
     background: white;
     border-radius: 10px;
-    box-shadow: 0 4px 15px rgb(0,0,0,0.15);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
     padding: 10px;
     z-index: 1000;
 }
