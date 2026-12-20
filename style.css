@@ -1804,46 +1804,51 @@ body:has(.landing-header) {
 
 /* WEEKLY ACTIVITY PREVIEW */
 
+
 .hero-preview {
     min-width: 0;
+    max-width: 460px;
+    width: 100%;
+    margin: 0 auto;
     background: var(--white);
     border: 1px solid var(--border);
     border-radius: 12px;
     box-shadow: var(--shadow);
-    padding: 28px;
+    padding: 18px;
+    box-sizing: border-box;
 }
 
 .preview-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 25px;
+    gap: 10px;
+    margin-bottom: 16px;
 }
 
 .preview-header h3 {
-    font-size: 19px;
+    font-size: 17px;
     color: var(--navy);
 }
 
 .preview-week {
     background: var(--light-blue);
     color: var(--blue);
-    padding: 7px 12px;
+    padding: 6px 10px;
     border-radius: 6px;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: bold;
 }
 
 .preview-summary {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 22px;
+    gap: 8px;
+    margin-bottom: 15px;
 }
 
 .preview-summary div {
-    padding: 15px 8px;
+    padding: 10px 6px;
     text-align: center;
     background: var(--background);
     border-radius: 7px;
@@ -1852,33 +1857,33 @@ body:has(.landing-header) {
 .preview-summary strong {
     display: block;
     color: var(--navy);
-    font-size: 22px;
+    font-size: 19px;
 }
 
 .preview-summary span {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 9px;
 }
 
 .preview-activities {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 7px;
 }
 
 .preview-day {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px;
+    gap: 9px;
+    padding: 8px;
     background: #f8faff;
     border: 1px solid var(--border);
     border-radius: 7px;
 }
 
 .day-name {
-    width: 38px;
-    height: 38px;
+    width: 32px;
+    height: 32px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
@@ -1886,28 +1891,28 @@ body:has(.landing-header) {
     background: var(--light-blue);
     color: var(--blue);
     border-radius: 7px;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: bold;
 }
 
 .preview-day strong {
     display: block;
     color: var(--navy);
-    font-size: 12px;
+    font-size: 11px;
 }
 
 .preview-day p {
     color: var(--muted);
-    font-size: 11px;
+    font-size: 10px;
 }
 
 .preview-footer {
-    margin-top: 18px;
-    padding: 12px;
+    margin-top: 12px;
+    padding: 9px;
     background: #edf8f1;
     color: #16834a;
     border-radius: 7px;
-    font-size: 11px;
+    font-size: 10px;
 }
 
 /* HERO RESPONSIVENESS */
@@ -2861,4 +2866,17 @@ body:has(.landing-header) {
     .login-form-section form {
         max-width: 420px;
     }
+}
+
+.back-home {
+    display: inline-block;
+    color: var(--navy);
+    font-size: 13px;
+    text-decoration: none;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.back-home:hover {
+    color: var(--blue);
 }
