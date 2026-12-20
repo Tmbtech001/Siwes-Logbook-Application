@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TMBTECH Student Login</title>
+    <title>Student Login</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -13,46 +13,47 @@
 
     <div class="login-container">
 
-        <div class="login-logo">
-            <img src="image/Logo.png" alt="TMBTECH Logo">
+        <!-- Left Welcome page -->
+         <div class="login-welcome">
+            <div class="welcome-content">
 
-        </div>
+                <h1>Welcome to Student Logbook</h1>
+                <p>manage your Industrial Training experience with ease.
+                    Record your daily activities, prepare weekly reports and keep your SIWES
+                    records organised in one place.</p>
 
-        <h3>STUDENT LOGIN</h3>
-        
-        <form id="loginForm">
+            </div>
+            
+         </div>
 
-            <label for="matric">Matric Number</label>
-            <input
-                type="text"
-                id="matric"
-                placeholder="Enter your matric number"
-                required
-            >
+         <!-- Login -->
+          <div class="login-form-section">
+            <div class="login-logo">
+                <img src="image/Logo.png" alt="TMBTECH logo">
+            </div>
 
-            <label for="password">Password</label>
-            <input
-                type="password"
-                id="password"
-                placeholder="Enter your password"
-                required
-            >
+            <h3>STUDENT LOGIN</h3>
 
-            <button type="submit">Login</button>
+            <form id="loginForm">
 
-        </form>
+                <label for="matric">Matric Number</label>
+                <input type="text" id="matric" placeholder="Enter your matric Number" required>
 
-        <p>
-            Don't have an account?
-            <a href="register.html">Register</a>
-        </p>
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
 
-        <p>
-            <a href="#">Forgot Password?</a>
-        </p>
+                <button type="submit">Login</button>
+            
+            </form>
+
+            <p>
+                <a href="#">Forgot Password</a>
+            </p>
+
+          </div>
 
     </div>
-
+        
     <script src="script.js"></script>
 
 </body>
