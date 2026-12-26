@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TMBTECH Student Dashboard</title>
+    <title>Student Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -25,7 +25,6 @@
     <nav class="sidebar-nav">
         <a href="dashboard.html" class="active">🏠 Dashboard</a>
         <a href="student_profile.html">👤 My Profile</a>
-        <a href="index.html#attendance">📅 Attendance</a>
         <a href="logbook.html">📖 Daily Logbook</a>
         <a href="weekly-reports.html">📊 Weekly Reports</a>
         <a href="final-report.html">📄 Final Report</a>
@@ -102,13 +101,6 @@
                 </div>
 
                 <div class="dashboard-card">
-                    <div class="card-icon">📅</div>
-                    <h3>Attendance</h3>
-                    <p>Manage your daily attendance.</p>
-                    <a href="index.html#attendance">Open →</a>
-                </div>
-
-                <div class="dashboard-card">
                     <div class="card-icon">📖</div>
                     <h3>Daily Logbook</h3>
                     <p>Record your daily activities.</p>
@@ -126,30 +118,19 @@
 
             <!-- LOWER PANELS -->
             <section class="dashboard-bottom">
+                
+            <div class="dashboard-panel">
+               <h3>⚡ Recent Activities</h3>
 
-                <div class="dashboard-panel">
-                    <h3>📅 Your Attendance</h3>
+                <div class="panel-body">
+                 <h2>Latest Logbook Entry</h2>
+                <p id="recentActivity">
+                   No activities recorded yet.
+               </p>
 
-                    <div class="panel-body">
-                        <h2>SIWES Activity</h2>
-                        <p>Keep track of your daily attendance.</p>
-                        <a href="index.html#attendance">
-                            Manage Attendance →
-                        </a>
-                    </div>
-                </div>
-
-                <div class="dashboard-panel">
-                    <h3>⚡ Recent Activities</h3>
-
-                    <div class="panel-body">
-                        <h2>Stay Updated</h2>
-                        <p>Record your industrial training activities.</p>
-                        <a href="logbook.html">
-                            Open Logbook →
-                        </a>
-                    </div>
-                </div>
+               <a href="logbook.html">View Daily Logbook →</a>
+    </div>
+</div>
 
                 <div class="dashboard-panel">
                     <h3>📊 Quick Links</h3>

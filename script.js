@@ -25,6 +25,9 @@ if (currentStudent && !Array.isArray(savedActivities)) {
     activities = savedActivities[currentStudent.matric] || [];
 }
 
+displayRecentActivity();
+
+
 const savedWeeklyReportsData = JSON.parse(
     localStorage.getItem("siwesWeeklyReports") || "[]"
 );
@@ -35,6 +38,18 @@ if (currentStudent && !Array.isArray(savedWeeklyReportsData)) {
     weeklyReports = savedWeeklyReportsData[currentStudent.matric] || [];
 }
 
+// WEEKLY LOGBOOK STORAGE
+
+const savedWeeklyLogbooks = JSON.parse(
+    localStorage.getItem("siwesWeeklyLogbooks") || "{}"
+);
+
+let weeklyLogbooks = {};
+
+if (currentStudent && !Array.isArray(savedWeeklyLogbooks)) {
+    weeklyLogbooks =
+        savedWeeklyLogbooks[currentStudent.matric] || {};
+}
 
 // 3. HTML ELEMENTS
 const attendanceForm = document.getElementById("attendanceForm");
@@ -52,6 +67,85 @@ const reportCounter = document.getElementById("reportCounter");
 const generateFinalReport = document.getElementById("generateFinalReport");
 const finalReportContent = document.getElementById("finalReportContent");
 
+
+// WEEKLY LOGBOOK NAVIGATION
+
+let selectedWeekStart = getWeekStart(formatDate(new Date()));
+
+if (!selectedWeekStart) {
+    selectedWeekStart = siwesStartDate;
+}
+
+const previousWeekButton =
+    document.getElementById("previousWeek");
+
+const nextWeekButton =
+    document.getElementById("nextWeek");
+
+
+function displaySelectedWeek() {
+
+    if (!document.getElementById("weekTitle")) return;
+
+    const weekNumber = getWeekNumber(selectedWeekStart);
+
+    const weekEnd = addDays(selectedWeekStart, 6);
+
+    document.getElementById("weekTitle").textContent =
+        "Week " + weekNumber;
+
+    document.getElementById("weekDates").textContent =
+        selectedWeekStart + " to " + addDays(selectedWeekStart, 4);
+
+    const today = formatDate(new Date());
+
+    const status = document.getElementById("weekStatus");
+
+    if (today >= selectedWeekStart && today <= weekEnd) {
+        status.textContent = "Current Week";
+    } else if (weekEnd < today) {
+        status.textContent = "Previous Week";
+    } else {
+        status.textContent = "Upcoming Week";
+    }
+
+    previousWeekButton.disabled =
+        selectedWeekStart === siwesStartDate;
+
+    const nextWeekStart = addDays(selectedWeekStart, 7);
+
+    nextWeekButton.disabled = nextWeekStart > getWeekStart(today);
+}
+
+if (previousWeekButton) {
+
+    previousWeekButton.addEventListener("click", function() {
+
+        selectedWeekStart = addDays(selectedWeekStart, -7);
+
+        displaySelectedWeek();
+
+    });
+
+}
+
+if (nextWeekButton) {
+
+    nextWeekButton.addEventListener("click", function() {
+
+        const nextWeek = addDays(selectedWeekStart, 7);
+
+        if (nextWeek <= getWeekStart(formatDate(new Date()))) {
+
+            selectedWeekStart = nextWeek;
+
+            displaySelectedWeek();
+
+        }
+
+    });
+
+}
 
 // 4. DATE FUNCTIONS
 function formatDate(date) {
@@ -214,6 +308,7 @@ if (attendanceForm) {
 }
 
 
+
 function displayActivities() {
     if (!activityList) return;
 
@@ -221,14 +316,12 @@ function displayActivities() {
 
     if (activities.length === 0) {
         activityList.textContent = "No activities recorded yet.";
+        return;
     }
 
     activities.forEach(function(activity) {
         const item = document.createElement("div");
         item.className = "activity-item";
-
-        const heading = document.createElement("h3");
-        heading.textContent = activity.activity;
 
         const date = document.createElement("p");
         date.textContent = "Date: " + activity.date;
@@ -236,7 +329,6 @@ function displayActivities() {
         const description = document.createElement("p");
         description.textContent = activity.description;
 
-        item.appendChild(heading);
         item.appendChild(date);
         item.appendChild(description);
 
@@ -245,21 +337,19 @@ function displayActivities() {
 
             deleteButton.textContent = "Delete";
 
-           deleteButton.addEventListener("click", function() {
+            deleteButton.addEventListener("click", function() {
+                const confirmDelete = confirm(
+                    "Are you sure you want to delete this activity?"
+                );
 
-    const confirmDelete = confirm(
-        "Are you sure you want to delete this activity?"
-    );
+                if (!confirmDelete) return;
 
-    if (!confirmDelete) return;
+                activities = activities.filter(function(a) {
+                    return a.id !== activity.id;
+                });
 
-    activities = activities.filter(function(a) {
-        return a.id !== activity.id;
-    });
-
-    saveActivities();
-
-});
+                saveActivities();
+            });
 
             item.appendChild(deleteButton);
         }
@@ -272,7 +362,6 @@ function displayActivities() {
             activities.length + " Activities";
     }
 }
-
 
 function saveActivities() {
     const student = getLoggedInStudent();
@@ -298,24 +387,41 @@ function saveActivities() {
     );
 
     displayActivities();
+    displaySelectedWeek();
     refreshReports();
+    displayRecentActivity();
 }
 
+
+function displayRecentActivity() {
+
+    const recentActivity = document.getElementById("recentActivity");
+
+    if (!recentActivity) return;
+
+    if (activities.length === 0) {
+        recentActivity.textContent = "No activities recorded yet.";
+        return;
+    }
+
+    const latestActivity = activities.reduce(function(latest, current) {
+        return current.createdAt > latest.createdAt ? current : latest;
+    });
+
+    recentActivity.textContent = latestActivity.description;
+}
 
 if (logbookForm) {
     logbookForm.addEventListener("submit", function(event) {
         event.preventDefault();
 
         const dateInput = document.getElementById("date");
-        const activityInput = document.getElementById("activity");
         const descriptionInput = document.getElementById("description");
 
         if (
             !dateInput ||
-            !activityInput ||
             !descriptionInput ||
             !dateInput.value ||
-            !activityInput.value.trim() ||
             !descriptionInput.value.trim()
         ) {
             alert("Please complete all fields.");
@@ -330,7 +436,6 @@ if (logbookForm) {
         activities.push({
             id: Date.now().toString(),
             date: dateInput.value,
-            activity: activityInput.value.trim(),
             description: descriptionInput.value.trim(),
             createdAt: Date.now()
         });
@@ -342,6 +447,84 @@ if (logbookForm) {
 }
 
 
+// SAVE WEEKLY LOGBOOK
+
+function saveWeeklyLogbook() {
+
+    const student = getLoggedInStudent();
+
+    if (!student) return;
+
+    const days = {
+        monday: document.getElementById("monday").value.trim(),
+        tuesday: document.getElementById("tuesday").value.trim(),
+        wednesday: document.getElementById("wednesday").value.trim(),
+        thursday: document.getElementById("thursday").value.trim(),
+        friday: document.getElementById("friday").value.trim()
+    };
+
+    const sketchInput = document.getElementById("weeklySketch");
+
+    const sketchFile = sketchInput.files[0];
+
+    const existingWeek = weeklyLogbooks[selectedWeekStart] || {};
+
+    if (Object.values(days).filter(Boolean).length < 3) {
+        alert("You must record activities for at least 3 days.");
+        return;
+    }
+
+    if (!sketchFile && !existingWeek.sketch) {
+        alert("Weekly diagram is compulsory. Please upload your diagram.");
+        return;
+    }
+
+    if (sketchFile && !["image/jpeg", "image/png"].includes(sketchFile.type)) {
+        alert("Please upload a JPG or PNG diagram.");
+        return;
+    }
+
+    if (sketchFile && sketchFile.size > 2 * 1024 * 1024) {
+        alert("Please upload a diagram smaller than 2MB.");
+        return;
+    }
+
+    function saveRecord(sketchData) {
+
+        weeklyLogbooks[selectedWeekStart] = {
+            days: days,
+            sketch: sketchData || existingWeek.sketch || "",
+            savedAt: Date.now()
+        };
+
+        let allLogbooks = JSON.parse(
+            localStorage.getItem("siwesWeeklyLogbooks") || "{}"
+        );
+
+        allLogbooks[student.matric] = weeklyLogbooks;
+
+        localStorage.setItem(
+            "siwesWeeklyLogbooks",
+            JSON.stringify(allLogbooks)
+        );
+
+        alert("Weekly logbook saved successfully!");
+    }
+
+    if (sketchFile) {
+
+        const reader = new FileReader();
+
+        reader.onload = function(event) {
+            saveRecord(event.target.result);
+        };
+
+        reader.readAsDataURL(sketchFile);
+
+    } else {
+        saveRecord("");
+    }
+}
 // 7. GROUP ACTIVITIES BY WEEK
 
 function getWeeklyGroups() {
@@ -1471,6 +1654,22 @@ if (loginForm) {
     });
 
 }
+
+// SHOW AND HIDE PASSWORD
+const passwordInput = document.getElementById("password");
+const showPasswordCheckbox = document.getElementById("showPassword");
+
+if (passwordInput && showPasswordCheckbox) {
+
+    showPasswordCheckbox.addEventListener("change", function () {
+
+        passwordInput.type = this.checked ? "text" : "password";
+
+    });
+
+}
+
+
 
 // STUDENT PROFILE AND PROFILE PICTURE
 const studentInformation =

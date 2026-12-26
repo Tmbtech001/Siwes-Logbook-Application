@@ -11,7 +11,10 @@
 
 <body>
 
+    
     <div class="login-container">
+
+       
 
         <!-- Left Welcome page -->
          <div class="login-welcome">
@@ -28,6 +31,10 @@
 
          <!-- Login -->
           <div class="login-form-section">
+
+            <a href="landing-page.html" class="back-home">
+    <span>←</span> Back to Home</a>
+
             <div class="login-logo">
                 <img src="image/Logo.png" alt="TMBTECH logo">
             </div>
@@ -41,7 +48,12 @@
 
                 <label for="password">Password</label>
                 <input type="password" id="password" placeholder="Enter your password" required>
-
+            
+                <label class="show-password">
+                    <input type="checkbox" id="showPassword">
+                    Show Password
+                </label>
+                
                 <button type="submit">Login</button>
             
             </form>
@@ -49,14 +61,11 @@
             <p>
                 <a href="#">Forgot Password</a>
             </p>
-
+         
           </div>
-
+         
     </div>
-    <a href="landing-page.html" class="back-home">
-    ← Back to Home
-</a>
-        
+            
     <script src="script.js"></script>
 
 </body>

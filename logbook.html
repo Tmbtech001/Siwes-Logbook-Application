@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Daily Logbook | TMBTECH</title>
+    <title>Daily Logbook | Student SIWES</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -13,13 +13,12 @@
 <body class="dashboard-page">
 
     <header class="dashboard-header">
-        <h1>TMBTECH SIWES</h1>
+        <h1>STUDENT SIWES</h1>
         <p>Internship Management System</p>
     </header>
 
     <nav class="navbar">
         <a href="dashboard.html">Dashboard</a>
-        <a href="index.html#attendance">Attendance</a>
         <a href="logbook.html">Daily Logbook</a>
         <a href="weekly-reports.html">Weekly Reports</a>
         <a href="final-report.html">Final Report</a>
@@ -29,55 +28,219 @@
 
         <section class="welcome-section">
             <h2>Daily SIWES Logbook</h2>
-            <p>
-    Record and manage your daily industrial training activities.
-</p>
 
-<a href="dashboard.html" class="back-link">
-    ← Back to Dashboard
-</a>
+            <p>
+                Record your daily industrial training activities
+                from Monday to Friday.
+            </p>
+
+            <a href="dashboard.html" class="back-link">
+                ← Back to Dashboard
+            </a>
         </section>
 
-        <!-- LOGBOOK FORM -->
+        <!-- WEEKLY LOGBOOK -->
+
         <section class="logbook">
 
-            <h2>Record Daily Activity</h2>
+            <h2>Weekly Logbook</h2>
+
+            <div class="week-information">
+
+    <h3 id="weekTitle">Week 1</h3>
+
+    <p id="weekDates">Monday - Friday</p>
+
+    <p id="weekStatus">Current Week</p>
+
+    <div class="week-navigation">
+
+        <button type="button" id="previousWeek">
+            ← Previous Week
+        </button>
+
+        <button type="button" id="nextWeek">
+            Next Week →
+        </button>
+
+    </div>
+
+    </div>
 
             <form id="logbookForm">
 
-                <label for="date">Activity Date</label>
-                <input type="date" id="date" required>
+                <!-- MONDAY -->
+                <div class="daily-entry">
+                    <h3>Monday<span id="mondayDate"></span></h3>
 
-                <label for="activity">Activity Title</label>
-                <input
-                    type="text"
-                    id="activity"
-                    placeholder="Enter activity title"
-                    required
-                >
+                    <label for="monday">
+                        Description / Work Done
+                    </label>
 
-                <label for="description">Activity Description</label>
-                <textarea
-                    id="description"
-                    rows="6"
-                    placeholder="Describe what you learned or did"
-                    required
-                ></textarea>
+                   <textarea
+                        id="monday"
+                          class="daily-description"
+                            rows="5"
+                      placeholder="Describe the work you carried out on Monday..."
+                    ></textarea>
 
-                <button type="submit">Save Activity</button>
+           <div class="daily-buttons">
+              <button type="button" class="save-day" data-day="monday">
+                Save
+              </button>
 
-            </form>
+               <button type="button" class="edit-day" data-day="monday" disabled>
+                  Edit
+               </button>
+           </div>
+                </div>
+
+                <!-- TUESDAY -->
+                <div class="daily-entry">
+                    <h3>Tuesday <span id="tuesdayDate"></span></h3>
+
+                    <label for="tuesday">
+                        Description / Work Done
+                    </label>
+                    
+                    <textarea
+    id="tuesday"
+    class="daily-description"
+    rows="5"
+    placeholder="Describe the work you carried out on Tuesday..."
+></textarea>
+
+<div class="daily-buttons">
+    <button type="button" class="save-day" data-day="tuesday">
+        Save
+    </button>
+
+    <button type="button" class="edit-day" data-day="tuesday" disabled>
+        Edit
+    </button>
+</div>
+                </div>
+
+                <!-- WEDNESDAY -->
+                <div class="daily-entry">
+                    <h3>Wednesday <span id="wednesdayDate"></span></h3>
+
+                    <label for="wednesday">
+                        Description / Work Done
+                    </label>
+                 <textarea
+    id="wednesday"
+    class="daily-description"
+    rows="5"
+    placeholder="Describe the work you carried out on Wednesday..."
+></textarea>
+
+<div class="daily-buttons">
+    <button type="button" class="save-day" data-day="wednesday">
+        Save
+    </button>
+
+    <button type="button" class="edit-day" data-day="wednesday" disabled>
+        Edit
+    </button>
+</div>
+                </div>
+
+                <!-- THURSDAY -->
+                <div class="daily-entry">
+                    <h3>Thursday <span id="thursdayDate"></span></h3>
+
+                    <label for="thursday">
+                        Description / Work Done
+                    </label>
+
+                   <textarea
+    id="thursday"
+    class="daily-description"
+    rows="5"
+    placeholder="Describe the work you carried out on Thursday..."
+></textarea>
+
+<div class="daily-buttons">
+    <button type="button" class="save-day" data-day="thursday">
+        Save
+    </button>
+
+    <button type="button" class="edit-day" data-day="thursday" disabled>
+        Edit
+    </button>
+</div>
+                </div>
+
+                <!-- FRIDAY -->
+                <div class="daily-entry">
+                    <h3>Friday <span id="fridayDate"></span></h3>
+
+                    <label for="friday">
+                        Description / Work Done
+                    </label>
+
+                    <textarea
+    id="friday"
+    class="daily-description"
+    rows="5"
+    placeholder="Describe the work you carried out on Friday..."
+></textarea>
+
+<div class="daily-buttons">
+    <button type="button" class="save-day" data-day="friday">
+        Save
+    </button>
+
+    <button type="button" class="edit-day" data-day="friday" disabled>
+        Edit
+    </button>
+</div>
+                </div>
+
+                <!-- WEEKLY SKETCH -->
+                <div class="weekly-sketch">
+
+                    <h3>Weekly Sketch / Drawing</h3>
+
+                    <p>
+                        Upload a clear photograph or scanned copy
+                        of your hand-drawn SIWES illustration.
+                    </p>
+
+                    <label for="weeklySketch">
+                        Upload Your Drawing
+                    </label>
+
+                    <input
+    type="file"
+    id="weeklySketch"
+    accept=".jpg,.jpeg,.png"
+>
+
+<div class="diagram-buttons">
+    <button type="button" id="saveSketch">
+        Save Diagram
+    </button>
+
+    <button type="button" id="editSketch" disabled>
+        Edit Diagram
+    </button>
+</div>
+
+<div id="sketchPreview"></div>
+
+                </div>
+
+               </form>
 
         </section>
 
+        <!-- RECORDED ACTIVITIES -->
+
         <section class="recorded-activities">
 
-            <h2>My Recorded Activities</h2>
-
-            <p>
-                Total Activities:
-                <span id="activityCounter">0 Activities</span>
-            </p>
+            <h2>My Weekly Records</h2>
 
             <div id="activitylist">
                 No activities recorded yet.
